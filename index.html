@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة النجاح بالفاينل</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --transition-speed: 0.5s;
+            --font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-color: #0f172a;
+            color: #f8fafc;
+            direction: rtl;
+            transition: background-color 0.8s ease;
+        }
+
+        /* Themes for different backgrounds */
+        body.theme-1 { background-color: #1e1b4b; }
+        body.theme-2 { background-color: #022c22; }
+        body.theme-3 { background-color: #451a03; }
+        body.theme-4 { background-color: #500724; }
+
+        .app-container {
+            width: 100%;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .screen {
+            position: absolute;
+            width: 90%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.95) translateY(20px);
+            transition: opacity var(--transition-speed) ease,
+                        transform var(--transition-speed) ease,
+                        visibility var(--transition-speed);
+            pointer-events: none;
+            gap: 2rem;
+        }
+
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.4;
+        }
+
+        .text-content {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .text-sub {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .btn {
+            font-family: var(--font-family);
+            font-size: 1.4rem;
+            font-weight: 700;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 280px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Button theme colors */
+        .btn-theme-1 {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+        }
+
+        .btn-theme-2 {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .btn-theme-3 {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: white;
+        }
+
+        /* Meme Image for Screen 3 */
+        .meme-img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 16px;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            object-fit: cover;
+        }
+
+        /* Screen 4 Large Text */
+        .big-text {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: #f43f5e;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            animation: pulse 1.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .screen {
+                padding: 2rem 1.5rem;
+                gap: 1.5rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .text-content {
+                font-size: 1.5rem;
+            }
+            .text-sub {
+                font-size: 1.2rem;
+            }
+            .btn {
+                font-size: 1.2rem;
+                padding: 0.9rem 2rem;
+            }
+            .big-text {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body class="theme-1">
+
+    <div class="app-container">
+        <!-- الواجهة الأولى -->
+        <div class="screen active" id="screen-1">
+            <h1>خطة النجاح بالفاينل</h1>
+            <button class="btn btn-theme-1" onclick="goToScreen(2, 'theme-2')">زر النجاح</button>
+        </div>
+
+        <!-- الواجهة الثانية -->
+        <div class="screen" id="screen-2">
+            <div class="text-content">اتريدون امتياز؟</div>
+            <button class="btn btn-theme-2" onclick="goToScreen(3, 'theme-3')">زر الامتياز</button>
+        </div>
+
+        <!-- الواجهة الثالثة -->
+        <div class="screen" id="screen-3">
+            <div class="text-sub">محصورين ويريدون امتياز</div>
+            <img src="./crying_cat.jpg" alt="طالب محصور" class="meme-img">
+            <div class="text-sub">لا جد هاي الملخصات</div>
+            <button class="btn btn-theme-3" onclick="goToScreen(4, 'theme-4')">اضغط هنا يا سجاج</button>
+        </div>
+
+        <!-- الواجهة الرابعة -->
+        <div class="screen" id="screen-4">
+            <div class="big-text">هيهيهيهي صدك ازواج</div>
+        </div>
+    </div>
+
+    <script>
+        function goToScreen(screenNumber, themeClass) {
+            // Hide all screens
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+
+            // Show target screen
+            const targetScreen = document.getElementById(`screen-${screenNumber}`);
+            if (targetScreen) {
+                targetScreen.classList.add('active');
+            }
+
+            // Change background theme class
+            document.body.className = themeClass;
+        }
+    </script>
+</body>
+</html>
